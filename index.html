@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaito Kid Card Shooter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0d1a2e;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .instructions {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-align: center;
+            animation: fadeIn 2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- KHU VỰC BẮN BÀI --- */
+        .card-shooter {
+            position: relative;
+            /* Tăng chiều rộng để chứa Kaito Kid */
+            width: 400px; 
+            height: 600px; /* Tăng chiều cao */
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* Căn Kaito Kid ở dưới */
+            cursor: pointer;
+        }
+
+        /* --- HÌNH ẢNH KAITO KID --- */
+        .kaito-kid-img {
+            position: absolute;
+            bottom: -50px; /* Đẩy Kid xuống dưới 1 chút */
+            width: 350px; /* Điều chỉnh kích thước của Kid */
+            height: auto;
+            z-index: 20; /* Luôn ở trên các lá bài úp */
+            transition: transform 0.3s ease;
+            /* Ngăn không cho chuột tương tác với ảnh Kid */
+            pointer-events: none; 
+        }
+
+        /* --- TỪNG LÁ BÀI CỤ THỂ --- */
+        .card {
+            position: absolute;
+            width: 100px;
+            height: 150px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transform-style: preserve-3d;
+            
+            /* Vị trí ban đầu: 
+              Nằm ở vị trí khẩu súng (translate)
+              và xếp chồng lên nhau (rotateX)
+            */
+            transform: translateY(380px) translateX(-30px) rotateX(80deg) rotateZ(-10deg);
+            opacity: 1;
+
+            transition: transform 1s ease-out, opacity 0.5s ease-out;
+            transition-delay: calc(var(--i) * 50ms); /* 50ms = 0.05s */
+            z-index: calc(18 - var(--i));
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        .card-front {
+            background-color: #fff;
+            transform: rotateY(180deg);
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #f0f0f0, #ffffff);
+            border: 2px solid #b0c4de;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            color: #3b5998;
+            content: "\2660";
+        }
+
+        /* --- HIỆU ỨNG KHI DI CHUỘT VÀO VÙNG BẮN --- */
+        .card-shooter:hover .card {
+            --angle-spread: 160deg;
+            --angle-start: calc(var(--angle-spread) / -2);
+            --angle-step: calc(var(--angle-spread) / 17);
+            --angle: calc(var(--angle-start) + (var(--i) * var(--angle-step)));
+
+            /* Bắn bài lên và lật (rotateY) */
+            transform: rotate(var(--angle)) translateY(-300px) rotateY(180deg);
+            opacity: 1;
+        }
+
+        /* Khi di chuột, làm Kaito Kid hơi ngả ra sau 1 chút */
+        .card-shooter:hover .kaito-kid-img {
+            transform: rotate(-3deg) scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="instructions">
+        <h2>Kaito Kid Card Shooter</h2>
+        <p>Di chuột vào Kaito Kid để xem hiệu ứng!</p>
+    </div>
+
+    <div class="card-shooter">
+
+        
+        <img src="https://i.imgur.com/gK9x38P.png" alt="Kaito Kid" class="kaito-kid-img">
+
+
+        <div class="card" style="--i: 0;">
+            <div class="card-face card-front"><img src="anh1.jpg" alt="Ảnh 1"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 1;">
+            <div class="card-face card-front"><img src="anh2.jpg" alt="Ảnh 2"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 2;">
+            <div class="card-face card-front"><img src="anh3.jpg" alt="Ảnh 3"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 3;">
+            <div class="card-face card-front"><img src="anh4.jpg" alt="Ảnh 4"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 4;">
+            <div class="card-face card-front"><img src="anh5.jpg" alt="Ảnh 5"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 5;">
+            <div class="card-face card-front"><img src="anh6.jpg" alt="Ảnh 6"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 6;">
+            <div class="card-face card-front"><img src="anh7.jpg" alt="Ảnh 7"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 7;">
+            <div class="card-face card-front"><img src="anh8.jpg" alt="Ảnh 8"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 8;">
+            <div class="card-face card-front"><img src="anh9.jpg" alt="Ảnh 9"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 9;">
+            <div class="card-face card-front"><img src="anh10.jpg" alt="Ảnh 10"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 10;">
+            <div class="card-face card-front"><img src="anh11.jpg" alt="Ảnh 11"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 11;">
+            <div class="card-face card-front"><img src="anh12.jpg" alt="Ảnh 12"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 12;">
+            <div class="card-face card-front"><img src="anh13.jpg" alt="Ảnh 13"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 13;">
+            <div class="card-face card-front"><img src="anh14.jpg" alt="Ảnh 14"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 14;">
+            <div class="card-face card-front"><img src="anh15.jpg" alt="Ảnh 15"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 15;">
+            <div class="card-face card-front"><img src="anh16.jpg" alt="Ảnh 16"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 16;">
+            <div class="card-face card-front"><img src="anh17.jpg" alt="Ảnh 17"></div>
+            <div class="card-face card-back"></div>
+        </div>
+        <div class="card" style="--i: 17;">
+            <div class="card-face card-front"><img src="anh18.jpg" alt="Ảnh 18"></div>
+            <div class="card-face card-back"></div>
+        </div>
+    </div>
+
+</body>
+</html>
